@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-gift="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#243e34">
+  <meta name="description" content="Seven little adventures for my favorite human.">
+  <title>The Date Deck · Alex &amp; Julia</title>
+  <style>@@STYLES@@</style>
+<!-- Embedded font licenses:
+@@FONT_LICENSES@@
+-->
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav" aria-label="Gift navigation">
+      <div class="brand"><div class="monogram" aria-hidden="true">A&amp;J</div><span>ALEX &amp; JULIA</span></div>
+      <div class="nav-right"><button class="text-button" id="nav-note"><span class="mini-icon" aria-hidden="true">♡</span> A letter for you</button><button class="quiet-button maker-only" id="edit">Personalize</button></div>
+    </nav>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker" id="hero-kicker">THE 2027 EDITION · FOR JULIA</div>
+        <h1 id="hero-title">The Date <em>Deck.</em></h1>
+        <p class="hero-intro" id="hero-intro"></p>
+        <div class="hero-actions">
+          <button class="button cream" id="draw"><span aria-hidden="true">✦</span> Surprise me</button>
+          <button class="button outline" id="browse">Browse the dates</button>
+        </div>
+        <div class="hero-caption" id="hero-caption">No expiration dates. Just us.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="fan">
+          <div class="fan-card back-right"><div class="seal">✳</div><div class="fan-name">Sip<br>Happens</div></div>
+          <div class="fan-card back-left"><div class="seal">♫</div><div class="fan-name">Love at<br>First Duet</div></div>
+          <div class="fan-card front"><div class="fan-label">With love, Alex</div><div class="seal">A &amp; J</div><div class="fan-name">Our little<br>adventures</div><div class="fan-label">2027</div></div>
+        </div>
+        
+      </div>
+    </section>
+    <section class="deck-section" id="deck">
+      <div class="deck-head">
+        <div><h2>Pick your adventure.</h2><p>Open any card to see what we have planned.</p></div>
+        <div class="progress" aria-label="Date progress" role="group"><div class="progress-label"><span>Adventures enjoyed</span><span id="progress-text">0 / 6</span></div><div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+      </div>
+      <div class="filter-row">
+        <div class="filters" aria-label="Filter dates">
+          <button class="filter active" data-filter="all" aria-pressed="true">All dates</button>
+          <button class="filter" data-filter="picked" aria-pressed="false">Picked</button>
+          <button class="filter" data-filter="favorite" aria-pressed="false">Favorites</button>
+          <button class="filter" data-filter="done" aria-pressed="false">Enjoyed</button>
+        </div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="deck-grid" id="cards"></div>
+    </section>
+    <footer class="footer"><span class="footer-love" id="footer-love">Made for you, with love.</span><span>Alex &amp; Julia · Christmas 2026</span></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><button class="close" aria-label="Close date" data-close="detail">×</button><div id="detail-body"></div></dialog>
+  <dialog id="letter" class="note-dialog" aria-labelledby="letter-title"><button class="close" aria-label="Close letter" data-close="letter">×</button><div class="note-inner"><div class="seal" aria-hidden="true">♡</div><h2 id="letter-title"></h2><p class="note-body" id="letter-body"></p><p class="note-sign" id="letter-sign"></p></div></dialog>
+  <dialog id="editor-dialog" class="editor" aria-labelledby="editor-title">
+    <button class="close" aria-label="Close personalization" data-close="editor-dialog">×</button>
+    <h2 id="editor-title">Make it yours.</h2><p>Replace the sample copy with your own words. Edits are saved on this browser, not across devices.</p>
+    <div class="editing-tabs"><label for="edit-select">What are you writing?</label><select id="edit-select"><option value="intro">The cover &amp; letter</option></select></div>
+    <form id="edit-form"><div class="editor-fields" id="editor-fields"></div><div class="editor-actions"><button class="button primary" type="submit">Save changes</button><button class="button subtle" type="button" id="reset-section">Restore sample copy</button></div></form>
+    <section class="editor-tools"><h3>Give Julia her own copy</h3><p>Download a self-contained gift website with your saved wording and no editing controls. Send the HTML file to Julia or open it together. Her progress will stay on her device.</p><button type="button" class="button primary" id="download-gift">Download personalized gift</button></section>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script id="gift-content" type="application/json">@@DECK@@</script>
+  <script>@@APP@@</script>
+</body>
+</html>

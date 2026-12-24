@@ -1,0 +1,22 @@
+[
+  {
+    "file": "PlayfairDisplay-Regular.ttf",
+    "family": "Deck Serif",
+    "declarations": "font-display:swap"
+  },
+  {
+    "file": "PlayfairDisplay-Italic.ttf",
+    "family": "Deck Serif",
+    "declarations": "font-style:italic;font-display:swap"
+  },
+  {
+    "file": "Raleway-Regular.ttf",
+    "family": "Deck Sans",
+    "declarations": "font-display:swap"
+  },
+  {
+    "file": "Raleway-Bold.ttf",
+    "family": "Deck Sans",
+    "declarations": "font-weight:700;font-display:swap"
+  }
+]
