@@ -8,7 +8,8 @@ const readText = (file) => readFile(path.join(src, file), 'utf8');
 
 // The originally published Site is one self-contained HTML file. Reassemble it
 // from editable sources so the "Download personalized gift" feature also works offline.
-export async function build() {
+// With gift: true, the page hides the editor and asks search engines not to index it.
+export async function build({ gift = false } = {}) {
   const manifest = JSON.parse(await readText('fonts/fontfaces.json'));
   const fontRules = await Promise.all(manifest.map(async ({ file, family, declarations }) => {
     const font = await readFile(path.join(src, 'fonts', file));
@@ -25,7 +26,11 @@ export async function build() {
     '@@APP@@': app,
     '@@FONT_LICENSES@@': licenses
   };
-  const output = page.replace(/@@(?:STYLES|DECK|APP|FONT_LICENSES)@@/g, token => replacements[token]);
+  const template = gift
+    ? page.replace('data-gift="false"', 'data-gift="true"')
+        .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex,nofollow">')
+    : page;
+  const output = template.replace(/@@(?:STYLES|DECK|APP|FONT_LICENSES)@@/g, token => replacements[token]);
   const dir = path.join(root, 'dist');
   await mkdir(dir, { recursive: true });
   const target = path.join(dir, 'index.html');
@@ -34,5 +39,5 @@ export async function build() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  console.log('Built', await build());
+  console.log('Built', await build({ gift: process.argv.includes('--gift') }));
 }

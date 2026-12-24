@@ -37,6 +37,8 @@ npm run check
 npm run build
 ```
 
+`npm run build:gift` makes Julia's version instead: no editor, always the wording in `src/deck.json`, and a noindex tag. That build is what the `gh-pages` branch serves.
+
 The output is `dist/index.html`, a single self-contained file with inline styles, scripts, content and fonts. Copy that file to a static host (or open it directly), or serve the entire `dist/` folder. There is no backend, account system, telemetry or dependency on the original hosting platform.
 
 ## Personalization and privacy
